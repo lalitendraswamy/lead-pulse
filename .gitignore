@@ -1,0 +1,16 @@
+node_modules/
+dist/
+coverage/
+.env
+.env.*
+!.env.example
+# Each backend service commits a placeholder .env (a comment pointing to the zip).
+# Never commit real values: paste them only into your local copy.
+!/identity-service/.env
+!/lead-service/.env
+!/activity-service/.env
+!/api-gateway/.env
+*.log
+.DS_Store
+.vscode/
+.idea/

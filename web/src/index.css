@@ -1,0 +1,65 @@
+@import 'tailwindcss';
+
+/* Kynhood palette */
+@theme {
+  --color-navy-950: #070d1f;
+  --color-navy-900: #0b132b;
+  --color-navy-800: #1c2541;
+  --color-brand-50: #eef5ff;
+  --color-brand-100: #d9e8ff;
+  --color-brand-600: #0066ff;
+  --color-brand-700: #0052cc;
+  --color-teal-500: #00c2cb;
+  --color-surface: #f8fafc;
+  --color-line: #e2e8f0;
+  --color-ink: #0f172a;
+  --color-muted: #64748b;
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Reusable component classes (Tailwind v4 custom utilities) */
+@utility card {
+  @apply rounded-xl border border-line bg-white shadow-sm;
+}
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-50;
+}
+@utility btn-primary {
+  @apply btn bg-brand-600 text-white hover:bg-brand-700;
+}
+@utility btn-secondary {
+  @apply btn border border-line bg-white text-ink hover:bg-slate-50;
+}
+@utility btn-danger {
+  @apply btn border border-red-200 bg-white text-red-600 hover:bg-red-50;
+}
+@utility input {
+  @apply w-full rounded-lg border border-line bg-white px-3 py-2 text-sm outline-none focus:border-brand-600 focus:ring-2 focus:ring-brand-100;
+}
+@utility label {
+  @apply mb-1 block text-xs font-semibold uppercase tracking-wide text-muted;
+}
+@utility chip {
+  @apply inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium;
+}
+
+/*
+ * Independent scroll regions. The app shell is fixed to the viewport, so long lists scroll inside
+ * their own panel instead of stretching the page. `overscroll-behavior: contain` stops a panel that
+ * hits its end from scrolling the page behind it.
+ */
+@utility scroll-area {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+  scrollbar-gutter: stable;
+}
+
+/*
+ * A panel that fills the space left in a viewport-height page on large screens. On small screens
+ * the page scrolls normally, so the panel is capped instead to keep the rest of the page reachable.
+ */
+@utility panel {
+  @apply flex min-h-0 flex-col overflow-hidden max-lg:max-h-[70vh];
+}

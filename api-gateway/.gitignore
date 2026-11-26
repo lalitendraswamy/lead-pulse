@@ -1,0 +1,6 @@
+node_modules/
+dist/
+coverage/
+.env.*
+# .env is committed as a placeholder; real values come from the zip and must not be committed.
+*.log
